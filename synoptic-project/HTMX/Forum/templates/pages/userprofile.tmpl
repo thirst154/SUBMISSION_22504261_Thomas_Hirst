@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+  {{ template "header" .}}
+  <body>
+    {{ template "navbar" .}}
+    <div class="container">
+      <h1> {{ .User.Username}}</h1>
+      <p> {{ .User.Email }}</p>
+    {{ range .Posts }}
+        {{ template "post" .}}
+    {{ end }}
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{{ define "post"}}
+
+<div class="card" id="{{ .ID }}">
+  <h2>
+    <a href="/posts/{{ .ID }}"> {{.Title}} </a>
+  </h2>
+  <p>{{ .Content }}</p>
+  <div class="post-meta">
+    <a href="/users/{{ .UserID }}">
+      Posted by:
+      {{ .Username }}
+    </a>
+  </div>
+</div>
+
+{{ end }}

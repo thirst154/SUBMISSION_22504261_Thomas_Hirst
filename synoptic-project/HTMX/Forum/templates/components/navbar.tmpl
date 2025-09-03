@@ -1,0 +1,30 @@
+{{ define "navbar" }}
+
+<nav class="navbar">
+  <div class="navbar-content">
+    <a href="/?token={{ .token }}" class="navbar-brand"> Forum </a>
+    <div class="navbar-links">
+      {{ if .token }}
+      <a href="/create?token={{ .token }}" class="nav-link btn">
+        Create Post
+      </a>
+      <a href="/users/profile?token={{ .token }}" class="nav-link btn">
+        Profile
+      </a>
+      <button
+        hx-post="/users/logout"
+        hx-headers="{&quot;Authorization&quot;: &quot;Bearer {{ .token }}&quot;}"
+        hx-on::after-request="localStorage.removeItem('token'); window.location.href = '/'"
+        class="nav-link btn"
+      >
+        Logout
+      </button>
+      {{ else }}
+      <a href="/register" class="nav-link"> Register </a>
+      <a href="/login" class="nav-button"> Login </a>
+      {{ end }}
+    </div>
+  </div>
+</nav>
+
+{{ end }}

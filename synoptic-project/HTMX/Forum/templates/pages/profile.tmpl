@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  {{ template "header" .}}
+  <body>
+    {{ template "navbar" . }}
+
+    <div class="container">
+      <div class="card">
+        <h1>Your Profile</h1>
+        <form
+          hx-put="/users/me"
+          hx-headers="{&quot;Authorization&quot;: &quot;Bearer {{ .Token }}&quot;}"
+          hx-swap="outerHTML"
+        >
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              value="{{ .User.Username }}"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value="{{ .User.Email }}"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Update Profile</button>
+        </form>
+      </div>
+
+      {{ if .Posts }}
+      {{ range.Posts }}
+      {{ template "post" . }}
+      {{ end }}
+      {{ else }}
+      <div class="card">
+        <h2>No posts yet</h2>
+        <p>Start by creating a new post!</p>
+      </div>
+      {{ end }}
+    </div>
+  </body>
+</html>
+
+<!-- <form
+            hx-put="/users/me"
+            hx-headers="{&quot;Authorization&quot;: &quot;Bearer {{ .Token }}&quot;}"
+            hx-swap="outerHTML"
+          >
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                value="{{ .User.Username }}"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ .User.Email }}"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="password"
+                >New Password (leave blank to keep current)</label
+              >
+              <input type="password" id="password" name="password" />
+            </div>
+            <button type="submit" class="btn">Update Profile</button>
+          </form> -->

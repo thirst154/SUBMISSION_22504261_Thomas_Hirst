@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+  {{ template "header" .}}
+  <body>
+    {{ template "navbar" .}}
+    <div class="container">
+      <h1>Welcome to the Forum</h1>
+      <p>Explore the latest posts and discussions.</p>
+      {{ range.Posts }}
+      {{ template "post" .}}
+      {{ end }}
+    </div>
+  </body>
+</html>

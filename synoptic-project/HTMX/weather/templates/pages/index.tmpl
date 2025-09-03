@@ -1,0 +1,84 @@
+{{template "header" . }}
+
+<style>
+  main {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
+    background: linear-gradient(
+      135deg,
+      var(--background) 0%,
+      var(--background2) 100%
+    );
+  }
+</style>
+
+<main>
+  <h1>Weather App</h1>
+
+  <div id="weather-result" hx-target="this" hx-swap="outerHTML">
+    <button id="get-weather-btn">Get Weather</button>
+  </div>
+</main>
+
+<script>
+  const weatherBtn = document.getElementById("get-weather-btn");
+  const weatherResult = document.getElementById("weather-result");
+
+  function showError(error) {
+    switch (error.code) {
+      case error.PERMISSION_DENIED:
+        weatherResult.innerText = "User denied the request for Geolocation.";
+        break;
+      case error.POSITION_UNAVAILABLE:
+        weatherResult.innerText = "Location information is unavailable.";
+        break;
+      case error.TIMEOUT:
+        weatherResult.innerText = "The request to get user location timed out.";
+        break;
+      case error.UNKNOWN_ERROR:
+      default:
+        weatherResult.innerText = "An unknown error occurred.";
+        break;
+    }
+  }
+
+  function sendPosition() {
+    weatherResult.innerText = "Loading...";
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+
+        // Construct URL with query parameters
+        const url = `/get-weather?lat=${latitude}&lon=${longitude}`;
+
+        console.log("URL: ", url);
+
+        // Use HTMX to make the GET request with query parameters
+        htmx.ajax("GET", url, {
+          target: "#weather-result",
+          swap: "outerHTML",
+        });
+      },
+      (error) => {
+        weatherResult.innerText = "Unable to get location: " + error.message;
+      }
+    );
+  }
+
+  weatherBtn.addEventListener("click", () => {
+    console.log("Button clicked");
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(sendPosition, showError);
+    }
+  });
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(sendPosition, showError);
+  }
+</script>

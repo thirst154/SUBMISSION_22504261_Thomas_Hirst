@@ -1,0 +1,65 @@
+<li
+            key={todo.id}
+            className={`todo-item ${todo.completed ? "completed" : ""}`}
+          >
+            <div className="todo-content">
+              <input
+                type="checkbox"
+                checked={todo.completed}
+                onChange={() => handleToggleComplete(todo.id)}
+                className="todo-checkbox"
+              />
+              <span className="todo-text">{todo.title}</span>
+            </div>
+            <button
+              onClick={() => handleDelete(todo.id)}
+              className="delete-button"
+            >
+              X
+            </button>
+          </li>
+
+<style>
+  .todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s;
+  }
+
+  .todo-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+  }
+
+  .todo-checkbox {
+    width: 1.2rem;
+    height: 1.2rem;
+    cursor: pointer;
+  }
+
+  .todo-text {
+    flex: 1;
+  }
+
+  .todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #6b7280;
+  }
+
+  .delete-button {
+    background-color: #dc3545;
+    margin-left: 1rem;
+  }
+
+  .delete-button:hover {
+    background-color: #c82333;
+  }
+</style>

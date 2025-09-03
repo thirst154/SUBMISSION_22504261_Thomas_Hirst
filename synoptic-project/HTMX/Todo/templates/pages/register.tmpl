@@ -1,0 +1,151 @@
+<html>
+  {{ template "header" .}}
+  <body>
+    {{ template "navbar" .}}
+    <div class="register-container">
+      <div class="register-form">
+        <h1>Create Account</h1>
+        <form
+          hx-post="/register"
+          hx-target="#register-message"
+          hx-swap="innerHTML"
+          hx-ext="json-enc"
+        >
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required />
+          </div>
+          <div class="form-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirm-password"
+              required
+            />
+          </div>
+          <div id="register-message" class="error-message"></div>
+          <button type="submit" class="register-button">Create Account</button>
+        </form>
+        <p class="login-link">
+          Already have an account? <a href="/login">Login here</a>
+        </p>
+      </div>
+    </div>
+
+    <style>
+      .register-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 4rem);
+        padding: 2rem;
+      }
+
+      .register-form {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+      }
+
+      .register-form h1 {
+        text-align: center;
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-color);
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+      }
+
+      .register-button {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .register-button:hover {
+        background-color: #357abd;
+      }
+
+      .login-link {
+        text-align: center;
+        margin-top: 1rem;
+        color: var(--text-color);
+      }
+
+      .login-link a {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .login-link a:hover {
+        text-decoration: underline;
+      }
+
+      .error-message {
+        color: #dc2626;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+    </style>
+
+    <script src="https://unpkg.com/htmx.org@1.9.10/dist/ext/json-enc.js"></script>
+    <script>
+      document.addEventListener("htmx:afterRequest", function (evt) {
+        if (evt.detail.successful) {
+          if (evt.detail.xhr.status === 201) {
+            // Registration successful, redirect to login page
+            window.location.href = "/login";
+          }
+        } else {
+          // Handle error response
+          const response = JSON.parse(evt.detail.xhr.responseText);
+          const errorMessage = document.getElementById("register-message");
+          errorMessage.textContent =
+            response.error || "An error occurred during registration";
+        }
+      });
+
+      // Password confirmation validation
+      document.querySelector("form").addEventListener("submit", function (e) {
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirm-password").value;
+
+        if (password !== confirmPassword) {
+          e.preventDefault();
+          document.getElementById("register-message").textContent =
+            "Passwords do not match";
+        }
+      });
+    </script>
+  </body>
+</html>

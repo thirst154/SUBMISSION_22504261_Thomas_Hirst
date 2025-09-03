@@ -1,0 +1,127 @@
+{{ define "weather-card"}}
+<div class="weather-card">
+  <div class="card-header">
+    <div class="temperature">{{.Temperature}}</div>
+    <div class="date">{{.Date}}</div>
+  </div>
+  <div class="card-body">
+    <div class="weather-info">
+      <div class="info-item">
+        <div class="info-icon">💧</div>
+        <div class="info-label">{{.Humidity}}</div>
+        <div class="info-value">44%</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🌧️</div>
+        <div class="info-label">Rain</div>
+        <div class="info-value">{{.Rain}} km/h</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🌡️</div>
+        <div class="info-label">Temperature</div>
+        <div class="info-value">{{.Temperature}}</div>
+      </div>
+    </div>
+    <div class="washing-info">
+      <div class="washing-icon">👕</div>
+      <div class="washing-label">Washing Forecast</div>
+      <div class="washing-value">{{.Washing}}</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .weather-card {
+    width: 100%;
+    max-width: 380px;
+    background: linear-gradient(135deg, #5b9bd5 0%, #3a7bd5 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    color: white;
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .temperature {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    position: relative;
+  }
+
+  .temperature::after {
+    content: "°C";
+    position: absolute;
+    font-size: 1.5rem;
+    top: 10px;
+    margin-left: 5px;
+  }
+
+  .date {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .card-body {
+    padding: 20px 25px;
+  }
+
+  .weather-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 33%;
+  }
+
+  .info-icon {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+
+  .info-label {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-bottom: 5px;
+  }
+
+  .info-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .washing-info {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 10px;
+  }
+
+  .washing-icon {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  .washing-label {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-bottom: 5px;
+  }
+
+  .washing-value {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+</style>
+
+{{ end }}

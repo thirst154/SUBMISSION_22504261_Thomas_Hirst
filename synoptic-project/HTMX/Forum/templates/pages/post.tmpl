@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  {{ template "header" .}}
+  <body>
+    {{ template "navbar" .}}
+    <div class="container">
+    {{ if .Post }}
+    <div class="card" id="{{ .ID }}">
+      <h2>
+        <a href=""> {{.Post.Title}} </a>
+      </h2>
+      <p>{{ .Post.Content }}</p>
+      <div class="post-meta">
+        <span>
+          Posted by:
+          {{ .Post.Username }}
+        </span>
+      </div>
+    </div>
+    {{ else }}
+    <p class="error">Error</p>
+    {{ end}}
+
+  </body>
+</html>

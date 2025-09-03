@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap");
+
+:root {
+  --background: #f0f4f8;
+  --background2: #d9e2ec;
+  --foreground: #212529;
+  --primary: #0d6efd;
+  --secondary: #6c757d;
+  --success: #198754;
+  --danger: #dc3545;
+  --warning: #ffc107;
+  --info: #0dcaf0;
+  --light: #f8f9fa;
+  --dark: #212529;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #212529;
+    --background2: #343a40;
+    --foreground: #f8f9fa;
+    --primary: #0d6efd;
+    --secondary: #6c757d;
+    --success: #198754;
+    --danger: #dc3545;
+    --warning: #ffc107;
+    --info: #0dcaf0;
+    --light: #f8f9fa;
+    --dark: #212529;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  padding: 0;
+}
+p {
+  margin: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+  color: var(--primary);
+}
+a:hover {
+  text-decoration: underline;
+}
+button {
+  background-color: var(--primary);
+  color: var(--foreground);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: var(--primary);
+  color: var(--foreground);
+}
+button:disabled {
+  background-color: var(--secondary);
+  cursor: not-allowed;
+}
+input,
+textarea {
+  border: 1px solid var(--secondary);
+  border-radius: 5px;
+  padding: 10px;
+  width: 100%;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--secondary);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  margin-right: 10px;
+}
+label {
+  display: flex;
+  align-items: center;
+}
+label input[type="checkbox"],
+label input[type="radio"] {
+  margin-right: 5px;
+}
+label span {
+  margin-left: 5px;
+}
+label span.required {
+  color: var(--danger);
+}
+label span.optional {
+  color: var(--secondary);
+}
+label span.required::after {
+  content: " *";
+}
+label span.optional::after {
+  content: " (optional)";
+}
